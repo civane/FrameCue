@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameCue — Training-free video style transfer</title>
+<meta name="description" content="Explore 36 synchronized ReCo-Bench comparisons, read the FrameCue report, and download the generation code.">
+<meta property="og:image" content="https://civane.github.io/FrameCue/media/3873059-Ghibli.jpg">
+<link rel="stylesheet" href="site.css">
+<script defer src="player.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#top"><svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M10 2H2v7m0 8v7h8M22 2h8v7m0 8v7h-8"/><path fill="currentColor" stroke="none" d="M12 6v14l11-7z"/></svg>FrameCue</a>
+<nav><a href="#demo">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a href="https://github.com/civane/FrameCue">GitHub</a></nav></header>
+<main id="top">
+<section class="intro">
+<div><h1>Frame<em>Cue</em></h1><h2>Training-free video style transfer</h2></div>
+<div class="credits"><div>Zhangxizi Qiu · Zicheng Tang · Jialiang Li · Minho Joh</div>
+<p>HKUST &nbsp; / &nbsp; ARIN5201 &nbsp; / &nbsp; 2026</p>
+<div class="links"><a class="solid" href="https://github.com/civane/FrameCue/tree/main/method"><span aria-hidden="true">&lt;/&gt;</span> View code</a><a href="FrameCue.pdf">Report <small>PDF</small></a><a href="FrameCue_Method.zip" download>Code <small>ZIP</small></a></div></div>
+</section>
+<section id="demo" aria-label="ReCo-Bench comparisons">
+<div class="bar">
+<div id="scenes" role="group" aria-label="Scene">
+<button data-id="3873059" aria-pressed="true">Dance</button><button data-id="3195531" aria-pressed="false">Deer</button><button data-id="3129424" aria-pressed="false">Office</button>
+</div><label>Style <select id="style"><option value="Ghibli">Ghibli</option><option value="Van_Gogh">Van Gogh</option><option value="Sketch">Sketch</option><option value="Watercolor">Watercolor</option><option value="Monet">Monet</option><option value="Paper_Cutting">Paper Cutting</option><option value="American_Cartoon">American Cartoon</option><option value="Irasutoya">Irasutoya</option><option value="Jojo">Jojo</option><option value="Ukiyo-e">Ukiyo-e</option><option value="Simpsons">Simpsons</option><option value="3D_Chibi">3D Chibi</option></select></label>
+</div>
+<div id="screen">
+<div class="labels"><span>Source</span><span>EchoStyle</span><strong>FrameCue</strong></div>
+<div id="film"><video id="clip" muted playsinline loop preload="metadata" controls poster="media/3873059-Ghibli.jpg" src="media/3873059-Ghibli.mp4" aria-label="Source, EchoStyle and FrameCue, side by side"></video></div>
+<div id="controls" hidden>
+<button id="play" aria-label="Play" title="Play"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg></button>
+<input type="range" id="seek" min="0" max="40" step="1" value="0" aria-label="Video frame">
+<output id="time">F00 / 40</output>
+<button id="expand" title="Fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div>
+</div>
+<p id="error" role="alert" hidden>Playback unavailable. Download the MP4 below to watch this clip.</p>
+<div class="caption"><span id="info" aria-live="polite">ReCo-Bench · 3873059 · 41 frames · 16 fps</span><a id="save" href="media/3873059-Ghibli.mp4" download>Download MP4</a></div>
+</section>
+<section class="section" id="method">
+<div class="eyebrow">Method</div>
+<h2>Five keyframes guide a turn.</h2>
+<p class="lead">In the dance example, a short motion cue tells the model which way the dancer turns. Five stylized frames set her appearance and pose. A frozen video model fills the gaps.</p>
+<div id="strip" aria-label="Jump to a keyframe in the dance example"><button data-frame="0"><img loading="lazy" alt="" src="media/anchor-0.jpg">F00</button><button data-frame="12"><img loading="lazy" alt="" src="media/anchor-12.jpg">F12</button><button data-frame="20"><img loading="lazy" alt="" src="media/anchor-20.jpg">F20</button><button data-frame="28"><img loading="lazy" alt="" src="media/anchor-28.jpg">F28</button><button data-frame="40"><img loading="lazy" alt="" src="media/anchor-40.jpg">F40</button></div>
+<p class="note">Select a keyframe to inspect the corresponding moment in Dance / Ghibli.</p>
+<div class="steps">
+<div><h3>Plan the motion</h3><p>A multimodal language model selects key moments and describes motion between them. The released code reads saved plans, so rendering needs no live language model.</p></div>
+<div><h3>Set the appearance</h3><p>An external stylizer supplies the keyframes. For the ReCo comparison, we use corresponding EchoStyle frames as anchors so both methods share the same visual references.</p></div>
+<div><h3>Fill the intervals</h3><p>Frozen Wan2.2-I2V-A14B generates the intermediate frames from noise, with no intermediate source pixels. We join the segments, drop duplicate frames and blend luminance at the seams.</p></div>
+</div>
+</section>
+<section class="section results" id="results">
+<div><div class="eyebrow">ReCo-Bench</div><h2>Style and motion</h2>
+<p>FrameCue stays close to EchoStyle on style and content scores. The larger differences are in how closely motion follows the source and how much brightness fluctuates.</p>
+<p>The report covers 60 pairs across five videos and twelve styles. The gallery shows 36 pairs from three of those videos. Scores use the original 720p clips.</p>
+<a href="FrameCue.pdf#page=4">Read the evaluation</a></div>
+<table><thead><tr><th>Metric</th><th>EchoStyle</th><th>FrameCue</th></tr></thead>
+<tbody><tr><th>Style (CSD-S) ↑</th><td>0.9488</td><td>0.9429</td></tr>
+<tr><th>Content (CSD-C) ↑</th><td>0.9640</td><td>0.9615</td></tr>
+<tr><th>Flow EPE (px) ↓</th><td>0.562</td><td>0.924</td></tr>
+<tr><th>Luminance flicker ↓</th><td>1.137</td><td>3.545</td></tr></tbody></table>
+</section>
+</main>
+<footer><strong>FrameCue</strong><a href="https://huggingface.co/datasets/HiDream-ai/ReCo-Bench">ReCo-Bench</a><a href="https://github.com/civane/FrameCue">GitHub</a></footer>
+</body></html>
