@@ -1,0 +1,18 @@
+# Install compatible CUDA torch, torchvision and FlashAttention 2/3 on the server.
+diffusers==0.33.1
+transformers==4.49.0
+huggingface-hub>=0.28,<1
+accelerate>=1,<2
+opencv-python-headless>=4.9,<4.12
+numpy>=1.24,<2
+scipy>=1.10,<1.16
+einops
+easydict
+ftfy
+sentencepiece
+protobuf
+imageio[ffmpeg]
+tqdm
+safetensors
+
+Pillow>=9.1

@@ -1,0 +1,54 @@
+{
+  "case": "dance-twirl",
+  "selection": "prespecified source-reviewed pilot",
+  "spec": {
+    "case": "dance-twirl",
+    "style": "anime",
+    "arm": "L1",
+    "seed": 42,
+    "prompt": "A dancer turns. Render the entire scene in manga-inspired anime style with ink outlines and flat cel shading.",
+    "model": "/root/NoLoRA/weights/Wan2.2-I2V-A14B",
+    "anchor_sha256": "32bbe8b483497c8dcaf4eccb757bda6a503bcb41684a345d938bf1bd6fb607f1",
+    "size": [
+      832,
+      480
+    ],
+    "frames": 81,
+    "fps": 16,
+    "steps": 40,
+    "cfg": 5,
+    "future_source_frames": 0,
+    "init": "noise",
+    "adapter": null
+  },
+  "baseline_sha256": "8897fa6aa28a61e118725c5a01813a6ba1ac10abb76a74aee9def9d9c7762414",
+  "anchors": {
+    "0": "32bbe8b483497c8dcaf4eccb757bda6a503bcb41684a345d938bf1bd6fb607f1",
+    "20": "909e88ffbcfc8cb9887c769bac9b018b9c607e2951bfce37bc2d008c13c18235",
+    "36": "0c12d1c62470963eec2ba4243af2cafbaac59b06be53c7efe859c8834e3869e6",
+    "56": "f90cd9feefcbcfc63da7c30c00157bd75b14ebcb962e11e210b5592dadf25cf9",
+    "80": "21535251166604458db6b538e15eb81789585e267bc8d5c0e1d47dc70f2a5b13"
+  },
+  "segments": [
+    {
+      "start": 0,
+      "end": 20,
+      "prompt": "One dancer steps across the pavement, lowers her bent arm and travels across the frame as the camera follows her. Render the entire scene in manga-inspired anime style with ink outlines and flat cel shading."
+    },
+    {
+      "start": 20,
+      "end": 36,
+      "prompt": "One dancer moves from a traveling step into a turn, opening her arms and turning away from the camera. One arm rises overhead as her back comes into view. The camera follows her. Render the entire scene in manga-inspired anime style with ink outlines and flat cel shading."
+    },
+    {
+      "start": 36,
+      "end": 56,
+      "prompt": "One dancer continues her turn from back view through profile to face the camera, keeping one hand overhead while the other arm sweeps down across her skirt. Render the entire scene in manga-inspired anime style with ink outlines and flat cel shading."
+    },
+    {
+      "start": 56,
+      "end": 80,
+      "prompt": "The same dancer steps closer facing the camera, brings one hand behind her head and raises the opposite arm overhead. The shot continues without a cut. Render the entire scene in manga-inspired anime style with ink outlines and flat cel shading."
+    }
+  ]
+}

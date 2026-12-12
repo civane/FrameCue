@@ -1,0 +1,64 @@
+{
+  "video_id": "3873059",
+  "source_file": "3873059-hd_1920_1080_25fps.mp4",
+  "source_sha256": "56ef7de03e1a031164e468adc5faa8d2e53cef5c2e58d40f5639080d9fd70cb4",
+  "range_inclusive": [
+    0,
+    40
+  ],
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 16,
+  "seed_per_segment": 42,
+  "denoising_steps_per_segment": 40,
+  "initialization": "pure_noise",
+  "reference_origin": "EchoStyle Ghibli",
+  "reference_sha256": {
+    "F00.png": "889ac8b89e737745489e18e07482bc74304054386516826dff4b9e959ae6b044",
+    "F12.png": "6183444df22813876ae5f9607de70287218ccce77cae9e2e1e295276e357cce9",
+    "F20.png": "7ec679ee388610cee396deec494b739f1dafec20fec1bd524f4d3542c1e35f19",
+    "F28.png": "3f0d64bd3eba156188273bb8686f28838ffb562cd0f1a68c9e9ca0b33904b270",
+    "F40.png": "d81cf4774ee4cae93b40895eeb4572533d96752d3bb5fbcb49b40d62e8dd95b5"
+  },
+  "stitch": "reverse backward segment to source order, deduplicate overlap and apply original fading luma correction",
+  "segments": [
+    {
+      "generate_from": 0,
+      "generate_to": 12,
+      "endpoint_files": [
+        "F00.png",
+        "F12.png"
+      ],
+      "wan_prompt": "Convert the video into a Ghibli style."
+    },
+    {
+      "generate_from": 20,
+      "generate_to": 12,
+      "endpoint_files": [
+        "F20.png",
+        "F12.png"
+      ],
+      "wan_prompt": "Convert the video into a Ghibli style. The center dancer in the white tank top starts with her back toward the camera. Past the midpoint of the shot, her back is still visible. She then turns through a clear profile facing screen left and finishes facing the camera, in one continuous pivot."
+    },
+    {
+      "generate_from": 20,
+      "generate_to": 28,
+      "endpoint_files": [
+        "F20.png",
+        "F28.png"
+      ],
+      "wan_prompt": "Convert the video into a Ghibli style."
+    },
+    {
+      "generate_from": 28,
+      "generate_to": 40,
+      "endpoint_files": [
+        "F28.png",
+        "F40.png"
+      ],
+      "wan_prompt": "Convert the video into a Ghibli style."
+    }
+  ]
+}

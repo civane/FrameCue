@@ -1,0 +1,17 @@
+{
+  "model": "gpt-6.2-astra",
+  "input": "source frames F0 through F80, stride 4, labeled contact sheet",
+  "mode": "fresh context, one visual selection before synthesis, endpoints fixed",
+  "frames": [
+    0,
+    20,
+    32,
+    52,
+    80
+  ],
+  "reason": [
+    "Stride preceding the turn",
+    "Back view with one arm starting to rise",
+    "Front view with opposite arm lowered and one leg extended"
+  ]
+}
