@@ -4,7 +4,7 @@
 
 Zhangxizi Qiu · Zicheng Tang · Jialiang Li · Minho Joh
 
-[Interactive gallery](https://civane.github.io/FrameCue/) · [Method code](method/) · [Download code ZIP](https://github.com/civane/FrameCue/raw/refs/heads/main/docs/FrameCue_Method.zip) · [Project report](docs/FrameCue.pdf)
+[Interactive gallery](https://civane.github.io/FrameCue/) · [Method code](method/) · [Evaluation toolkit](https://github.com/0x0addc001/video-style-transfer-eval) · [Download code ZIP](https://github.com/civane/FrameCue/raw/refs/heads/main/docs/FrameCue_Method.zip) · [Project report](docs/FrameCue.pdf)
 
 FrameCue uses sparse stylized keyframes and short motion prompts to guide a frozen Wan2.2-I2V-A14B model. It generates the frames between each pair of anchors, then joins the intervals without duplicating boundary frames.
 
